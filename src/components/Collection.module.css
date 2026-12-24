@@ -187,7 +187,14 @@ button.media {
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.piece:hover .media [data-img] {
+/* Only where there is a pointer: on a touch screen :hover would stick after the tap */
+@media (hover: hover) {
+  .piece:hover .media [data-img] {
+    transform: scale(1.04);
+  }
+}
+
+.media:active [data-img] {
   transform: scale(1.04);
 }
 
@@ -436,14 +443,40 @@ button.media {
   }
 }
 
-/* One piece at a time on a phone, large enough to see the needlework; every second one steps in from the left */
+/* Phones: the wide wall's rhythm of three. One piece large enough to see the needlework, then two side by side */
 @media (max-width: 600px) {
   .gallery {
-    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.5rem;
   }
 
-  .piece:nth-child(2n) {
+  .piece:nth-child(n) {
     margin-top: 0;
-    margin-left: 14%;
+  }
+
+  .piece:nth-child(3n + 1),
+  .piece:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .piece:nth-child(3n + 2):not(:last-child),
+  .piece:nth-child(3n + 3) {
+    grid-column: auto;
+    gap: var(--space-s);
+    --piece-ratio: var(--ratio-slim);
+  }
+
+  .piece:nth-child(3n + 3) {
+    margin-top: 3rem;
+  }
+
+  .piece:nth-child(3n + 2):not(:last-child) .name,
+  .piece:nth-child(3n + 3) .name {
+    font-size: 1.125rem;
+  }
+
+  /* Half a phone is too narrow for the whole phrase; screen readers still hear that it opens WhatsApp */
+  .piece:nth-child(3n + 2):not(:last-child) .onWhatsApp,
+  .piece:nth-child(3n + 3) .onWhatsApp {
+    display: none;
   }
 }

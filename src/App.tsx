@@ -19,8 +19,8 @@ export function App() {
         <Hero />
         <Statement />
         <Collection />
-        <CustomOrder />
         <Details />
+        <CustomOrder />
         <Visit />
       </main>
       <Closing />

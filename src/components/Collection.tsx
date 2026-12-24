@@ -37,18 +37,18 @@ export function Collection() {
       mm.add(MOTION_OK, () => {
         const items = gsap.utils.toArray<HTMLElement>('[data-piece]', gallery.current)
         if (!filterChanged) {
-          gsap.set(items, { y: 40, autoAlpha: 0 })
+          gsap.set(items, { y: 40, opacity: 0 })
           ScrollTrigger.batch(items, {
             start: 'top 90%',
             once: true,
             onEnter: (batch) =>
-              gsap.to(batch, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out', stagger: 0.09 }),
+              gsap.to(batch, { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', stagger: 0.09 }),
           })
         } else {
           gsap.fromTo(
             items,
-            { y: 24, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', stagger: 0.06 },
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.06 },
           )
           ScrollTrigger.refresh()
         }
@@ -66,8 +66,7 @@ export function Collection() {
             The Collections
           </h2>
           <p className={styles.intro} data-reveal>
-            A curated selection from the boutique. See something you love? Ask about it on WhatsApp and we will reply
-            with details.
+            See something you love? Ask about it on WhatsApp and we will reply with details.
           </p>
           <div className={styles.filters} role="group" aria-label="Filter by category" data-reveal>
             {filters.map((f) => (
@@ -139,7 +138,7 @@ function ProductCard({ product, onView }: { product: Product; onView: () => void
         <p className={styles.category}>
           {product.category}
           {product.price && <span className={styles.price}> · {product.price}</span>}
-          {photoCount > 1 && ` · ${photoCount} photos`}
+          {photoCount > 1 && ` · ${photoCount}\u00a0photos`}
         </p>
         {product.description && <p className={styles.description}>{product.description}</p>}
         <a
@@ -148,7 +147,9 @@ function ProductCard({ product, onView }: { product: Product; onView: () => void
           target="_blank"
           rel="noopener noreferrer"
         >
-          Enquire on WhatsApp
+          <span>
+            Enquire<span className={styles.onWhatsApp}> on WhatsApp</span>
+          </span>
           <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
           <span className="visually-hidden">about {product.name} (opens WhatsApp)</span>
         </a>
@@ -190,6 +191,17 @@ function PhotoViewer({
     // Stepping to another piece can remove the focused thumbnail: keep the keyboard inside the dialog
     else if (!el.contains(document.activeElement)) el.querySelector('button')?.focus()
   }, [open, at])
+
+  // A sideways swipe must not count as a scroll: browsers ignore the first tap after one, so Close would need two.
+  // React's own touchmove listener cannot cancel it, hence addEventListener
+  useEffect(() => {
+    const el = dialog.current
+    const onMove = (e: TouchEvent) => {
+      if (touchX.current !== null && e.cancelable && Math.abs(e.touches[0].clientX - touchX.current) > 8) e.preventDefault()
+    }
+    el?.addEventListener('touchmove', onMove, { passive: false })
+    return () => el?.removeEventListener('touchmove', onMove)
+  }, [])
 
   const shot = open ? shots[at] : undefined
   const step = (by: 1 | -1) => open && onStep((at + by + shots.length) % shots.length)

@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { navLinks, site } from '../content/site'
-import { instagramUrl, telUrl, whatsappUrl } from '../lib/links'
+import { instagramUrl, telUrl, whatsappNumber, whatsappUrl } from '../lib/links'
 import { useSectionReveal } from '../lib/motion'
 import { WhatsAppIcon } from './WhatsAppIcon'
 import styles from './Closing.module.css'
@@ -9,7 +9,7 @@ import styles from './Closing.module.css'
 export function Closing() {
   const root = useRef<HTMLElement>(null)
   useSectionReveal(root)
-  const { instagram, phone, address, mapsUrl } = site.contact
+  const { instagram, whatsapp, phone, address, mapsUrl } = site.contact
   const year = new Date().getFullYear()
 
   return (
@@ -50,6 +50,14 @@ export function Closing() {
             <a className="text-link" href={instagramUrl(instagram)} target="_blank" rel="noopener noreferrer">
               @{instagram}
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          </div>
+        )}
+        {whatsapp && (
+          <div data-reveal>
+            <p className={styles.infoLabel}>WhatsApp</p>
+            <a className="text-link" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+              {whatsappNumber()}
             </a>
           </div>
         )}

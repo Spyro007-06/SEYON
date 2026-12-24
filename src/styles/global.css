@@ -223,6 +223,16 @@ button {
   transform: translate(2px, -2px);
 }
 
+/* The gold thread that runs through the page, from the logo's own */
+.thread {
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
 /* Gold divider from the logo: rule, lotus point, rule */
 .divider {
   display: flex;

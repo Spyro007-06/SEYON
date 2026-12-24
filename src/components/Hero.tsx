@@ -3,18 +3,9 @@ import { ArrowRight } from 'lucide-react'
 import { boutique } from '../content/imagery'
 import { products } from '../content/products'
 import { site } from '../content/site'
-import { gsap, MOTION_OK, useGSAP } from '../lib/motion'
+import { drawThread, gsap, MOTION_OK, useGSAP } from '../lib/motion'
 import { WorldPicture } from './Picture'
 import styles from './Hero.module.css'
-
-/*
- * A spread of two pieces: the mint back leads, the pink kolam sleeve stands beside it.
- * The panels are tall and narrow, so their height decides the file size: sizes = panel height × image aspect.
- */
-const panels = [
-  { image: boutique.mintBack, focus: '47% 52%', sizes: '(max-width: 860px) calc(40vh * 0.96), calc((100vh - 4.75rem) * 0.96)' },
-  { image: boutique.pinkSleeve, focus: '40% 50%', sizes: '(max-width: 860px) calc(40vh * 0.53), calc((100vh - 4.75rem) * 0.53)' },
-]
 
 /** The category most pieces are in, so the first screen says what SEYON sells; it follows changes made in the admin */
 function mainCategory() {
@@ -32,13 +23,14 @@ export function Hero() {
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
-        tl.from('[data-hero-frame]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.6, ease: 'power3.inOut', stagger: 0.18 })
-          .from('[data-hero-frame] [data-img]', { scale: 1.14, duration: 2.8, ease: 'power2.out', stagger: 0.18 }, 0)
+        tl.from('[data-hero-frame]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.6, ease: 'power3.inOut' })
+          .from('[data-hero-frame] [data-img]', { scale: 1.14, duration: 2.8, ease: 'power2.out' }, 0)
           .from('[data-line]', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.35)
-          .from('[data-hero-fade]', { y: 18, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.85)
-      })
-      // Wide screens only: the photographs settle a little closer as the hero scrolls away
-      mm.add(`${MOTION_OK} and (min-width: 861px)`, () => {
+          .from('[data-hero-fade]', { y: 18, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.85)
+        // The thread is pulled through the word, then on under the photograph, where most of its length is out of sight
+        drawThread(tl, '[data-thread-in]', { duration: 1, ease: 'power1.in' }, 0.9)
+        drawThread(tl, '[data-thread-out]', { duration: 4, ease: 'none' }, 1.9)
+        // The photograph settles a little closer as the hero scrolls away
         gsap.to('[data-hero-frame] > div', {
           scale: 1.06,
           ease: 'none',
@@ -53,15 +45,17 @@ export function Hero() {
   return (
     <section ref={root} className={styles.hero} aria-labelledby="hero-title">
       <figure className={styles.figure}>
-        <div className={styles.photos}>
-          {panels.map(({ image, focus, sizes }, i) => (
-            <div key={image.base} className={styles.photo} data-hero-frame>
-              <WorldPicture image={image} ratio="auto" focus={focus} sizes={sizes} eager={i === 0} />
-            </div>
-          ))}
+        <div className={styles.photo} data-hero-frame>
+          <WorldPicture
+            image={boutique.mintBack}
+            ratio="auto"
+            focus="50% 42%"
+            sizes="(max-width: 860px) 92vw, 56vw" // just under full width: most phones then take the 1100px file. Same in index.html
+            eager
+          />
         </div>
         <figcaption className={`caption ${styles.caption}`} data-hero-fade>
-          {panels.map((panel) => panel.image.caption).join(' · ')}
+          {boutique.mintBack.caption}
         </figcaption>
       </figure>
 
@@ -70,17 +64,29 @@ export function Hero() {
           {site.name} · {site.tagline}
         </p>
 
-        {/* Three stepped lines; "thread" stands alone, the way one thread runs through the logo */}
+        {/* A gold thread enters from the page edge, runs through the word "thread" and on under the photograph */}
         <h1 id="hero-title" className={styles.title}>
           <span className={styles.mask}>
             <span className={styles.line1} data-line>
               Where every
             </span>
           </span>{' '}
-          <span className={styles.mask}>
-            <span className={styles.line2} data-line>
-              thread
+          <span className={styles.strung}>
+            <svg className={`thread ${styles.threadIn}`} viewBox="0 0 1400 100" aria-hidden="true">
+              <path pathLength={1} data-thread-in d="M0 70C300 20 520 96 820 66S1230 30 1404 41" />
+            </svg>
+            <span className={styles.mask}>
+              <span className={styles.line2} data-line>
+                thread
+              </span>
             </span>
+            <svg className={`thread ${styles.threadOut}`} viewBox="0 0 900 100" aria-hidden="true">
+              <path
+                pathLength={1}
+                data-thread-out
+                d="M-4 87C34 91 72 82 92 56 108 34 98 8 80 12 58 18 70 72 122 72 178 72 214 40 300 44 440 50 640 66 900 40"
+              />
+            </svg>
           </span>{' '}
           <span className={styles.mask}>
             <span className={styles.line3} data-line>
@@ -89,13 +95,16 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className={styles.copy}>
-          <p data-hero-fade>
-            Discover thoughtfully curated {mainCategory()}, ready to wear or designed and stitched to your request.
-          </p>
-          <a href="#collections" className="button" data-hero-fade>
+        <p className={styles.copy} data-hero-fade>
+          Discover {mainCategory()}, ready to wear or made to your request.
+        </p>
+        <div className={styles.actions} data-hero-fade>
+          <a href="#collections" className="button button--gold">
             Explore the Collection
             <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+          </a>
+          <a href="#custom" className="text-link">
+            Have one made for you
           </a>
         </div>
       </div>

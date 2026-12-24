@@ -8,6 +8,9 @@ export function whatsappUrl(message = site.whatsappGreeting): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 }
 
+/** The number as people read it, e.g. +91 98765 43210 */
+export const whatsappNumber = () => `+${digits(site.contact.whatsapp)}`.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')
+
 export function productEnquiryUrl(product: Product): string {
   const message =
     product.whatsappMessage ??

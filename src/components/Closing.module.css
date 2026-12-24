@@ -146,4 +146,9 @@
   .title {
     font-size: var(--text-h2-xl-phone);
   }
+
+  .footNav a {
+    font-size: 1.375rem;
+    white-space: nowrap;
+  }
 }

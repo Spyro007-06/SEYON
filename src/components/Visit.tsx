@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { site } from '../content/site'
-import { instagramUrl, telUrl, whatsappUrl } from '../lib/links'
+import { instagramUrl, telUrl, whatsappNumber, whatsappUrl } from '../lib/links'
 import { useSectionReveal } from '../lib/motion'
 import { PhotoSlot } from './Picture'
 import styles from './Visit.module.css'
@@ -10,6 +10,9 @@ export function Visit() {
   const root = useRef<HTMLElement>(null)
   useSectionReveal(root)
   const { address, hours, phone, whatsapp, instagram, mapsUrl } = site.contact
+
+  // Nothing to visit yet: WhatsApp, phone and Instagram are in the closing section right after
+  if (!address.length && !hours.length && !site.storePhoto) return null
 
   // Only details that are filled in appear; an empty one is left out rather than marked as missing
   const rows = [
@@ -21,7 +24,7 @@ export function Visit() {
       show: true,
       value: (
         <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-          {whatsapp ? `+${whatsapp}`.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2') : 'Message us'}
+          {whatsapp ? whatsappNumber() : 'Message us'}
         </a>
       ),
     },

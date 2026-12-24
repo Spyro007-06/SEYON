@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--section-pad) var(--space-xl);
+  padding-block: var(--section-pad);
 }
 
 .photo {

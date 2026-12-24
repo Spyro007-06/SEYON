@@ -1,5 +1,5 @@
 /**
- * SEYON's own photographs used outside the collection gallery (the hero pair and the details band).
+ * SEYON's own photographs used outside the collection gallery (the hero, the two ways to buy, custom orders and the details band).
  * Files exist at several widths: `${base}-${width}.webp`.
  */
 export interface ResponsiveImage {
@@ -30,28 +30,44 @@ export const boutique = {
     alt: 'A pink blouse with cream kolam embroidery laid flat on grass',
     caption: 'Kolam embroidery, pink blouse',
   },
-  turquoiseDetail: {
-    base: '/images/boutique/turquoise-detail',
-    widths: [700, 1200],
-    width: 1440,
-    height: 1440,
-    alt: 'A turquoise blouse with silver floral embroidery along the neckline and sleeves',
-    caption: 'Silver embroidery, turquoise blouse',
-  },
   mintSleeve: {
     base: '/images/boutique/mint-sleeve',
     widths: [500, 740],
     width: 740,
     height: 1300,
-    alt: 'Close view of a peach sleeve on a mint blouse, edged with pearl and bead flowers',
+    alt: 'A peach sleeve on a mint blouse, edged with pearl and bead flowers',
     caption: 'Bead work on the sleeve, mint blouse',
   },
-  pinkSleeve: {
-    base: '/images/boutique/pink-sleeve',
-    widths: [480, 860],
-    width: 860,
-    height: 1638,
-    alt: 'A pink blouse folded on grass, its sleeve and neckline worked in cream kolam embroidery',
-    caption: 'Kolam work on the sleeve, pink blouse',
+  turquoiseSaree: {
+    base: '/images/boutique/turquoise-saree',
+    widths: [640, 1152],
+    width: 1152,
+    height: 1440,
+    alt: 'A turquoise blouse with silver embroidery laid on a pink and turquoise saree',
+    caption: 'Silver embroidery, turquoise blouse',
+  },
+  detailTurquoise: {
+    base: '/images/boutique/detail-turquoise',
+    widths: [420, 660],
+    width: 660,
+    height: 660,
+    alt: 'Close view of silver bead flowers and lines of pink and silver beads on a sheer turquoise sleeve',
+    caption: 'Silver and pink beads, turquoise sleeve',
+  },
+  detailMint: {
+    base: '/images/boutique/detail-mint',
+    widths: [400, 580],
+    width: 580,
+    height: 750,
+    alt: 'Close view of pearl and bead flowers along the neckline of a mint silk blouse',
+    caption: 'Pearl and bead flowers, mint neckline',
+  },
+  detailPink: {
+    base: '/images/boutique/detail-pink',
+    widths: [480, 720],
+    width: 720,
+    height: 930,
+    alt: 'Close view of cream kolam embroidery on a folded pink sleeve',
+    caption: 'Kolam embroidery, pink sleeve',
   },
 } satisfies Record<string, ResponsiveImage>

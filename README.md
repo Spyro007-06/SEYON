@@ -43,11 +43,11 @@ Security comes from the rules in `schema.sql`: anyone can read what the site sho
 | --- | --- |
 | WhatsApp number, phone, Instagram, address, hours, Google Maps link, store photo, custom order answers, Our Story | `src/content/site.ts` |
 | Categories and products (name, category, photo, description, price, WhatsApp message) | `src/content/products.ts` |
-| Hero and details photographs (SEYON's own) | `src/content/imagery.ts` |
+| Hero, two ways to buy, custom order and details photographs (SEYON's own) | `src/content/imagery.ts` |
 | Colours, fonts, sizes, spacing | `src/styles/tokens.css` |
 | Font files and loading | `src/styles/fonts.css`, files in `public/fonts/` (Noto Serif Display, Jost; self-hosted, OFL) |
 
 - Product photos go in `public/images/products/` (portrait, about 1200 × 1500, .webp or .jpg). Set `image: '/images/products/<file>'` on the product. Products without a photo show a marked "Photograph to be added" card.
-- Any contact detail left as `''` is left off the page, and the Visit section drops its photo until `storePhoto` is set. Nothing is invented.
+- Any contact detail left as `''` is left off the page. The Visit section appears once there is an address, opening hours or a `storePhoto`. Nothing is invented.
 - The 9 products in `products.ts` use photos from SEYON's Instagram. Their names describe the photos; rename them to the boutique's own names. Six are reel covers (360 px wide); swap in the original photos for sharper images.
-- Every photograph on the page is SEYON's own, from its Instagram. The details band uses close crops of the product photos; replace them with dedicated close-ups when available.
+- Every photograph on the page is SEYON's own, from its Instagram. The details band uses close crops of the original photos.

@@ -6,14 +6,20 @@ import styles from './Nav.module.css'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
+  const [showChat, setShowChat] = useState(false)
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24)
-      setPastHero(window.scrollY > window.innerHeight * 0.7)
+      // The floating button waits for the hero to pass, and steps aside where a section has its own WhatsApp button
+      const y = window.innerHeight - 48
+      const covered = ['custom', 'contact'].some((id) => {
+        const box = document.getElementById(id)?.getBoundingClientRect()
+        return box && box.top < y && box.bottom > y
+      })
+      setShowChat(window.scrollY > window.innerHeight * 0.7 && !covered)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -108,12 +114,12 @@ export function Nav() {
       </div>
 
       <a
-        className={`${styles.fab} ${pastHero && !open ? styles.fabShow : ''}`}
+        className={`${styles.fab} ${showChat && !open ? styles.fabShow : ''}`}
         href={whatsappUrl()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with SEYON on WhatsApp"
-        tabIndex={pastHero ? 0 : -1}
+        tabIndex={showChat ? 0 : -1}
       >
         <WhatsAppIcon size={28} />
       </a>

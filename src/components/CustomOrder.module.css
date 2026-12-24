@@ -1,15 +1,21 @@
-/* A full field of champagne after the gallery: the offer on the left, the request on the right */
+/* A full field of champagne after the close-ups: a photograph, then the offer and the request beside it */
 .section {
   margin-top: var(--section-pad);
   padding-block: calc(var(--section-pad) * 0.75);
   background: var(--champagne);
 }
 
-.text {
+.photo {
   grid-column: 1 / 6;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.text {
+  grid-column: 7 / 13;
   display: grid;
   align-content: start;
-  gap: var(--space-l);
+  gap: var(--space-m);
 }
 
 .title {
@@ -45,6 +51,7 @@
   grid-column: 7 / 13;
   display: grid;
   gap: var(--space-l);
+  margin-top: var(--space-l);
 }
 
 .field {
@@ -81,6 +88,11 @@
   appearance: none;
 }
 
+.field ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 .field textarea {
   resize: vertical;
 }
@@ -105,8 +117,17 @@
     grid-column: 1 / -1;
   }
 
-  .form {
-    margin-top: var(--space-xl);
+  /* Edge to edge across the top of the section */
+  .photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+    margin: calc(var(--section-pad) * -0.75) calc(var(--margin) * -1) var(--space-l);
+  }
+
+  .photo > div {
+    width: 100%; /* stated, or the height limit would narrow the photograph too */
+    max-height: 60svh; /* a phone held sideways */
   }
 }
 

@@ -1,7 +1,9 @@
 import { useRef, useState, type ChangeEvent } from 'react'
+import { boutique } from '../content/imagery'
 import { site } from '../content/site'
 import { customOrderUrl } from '../lib/links'
 import { useSectionReveal } from '../lib/motion'
+import { WorldPicture } from './Picture'
 import { WhatsAppIcon } from './WhatsAppIcon'
 import styles from './CustomOrder.module.css'
 
@@ -25,9 +27,13 @@ export function CustomOrder() {
   return (
     <section ref={root} id="custom" className={styles.section} aria-labelledby="custom-title">
       <div className="frame grid">
+        <div className={styles.photo} data-mask>
+          <WorldPicture image={boutique.mintSleeve} ratio="4 / 5" mobileRatio="5 / 4" focus="50% 42%" sizes="(max-width: 860px) 100vw, 42vw" />
+        </div>
+
         <div className={styles.text}>
           <h2 id="custom-title" className={styles.title} data-reveal>
-            Or have it made{' '}
+            Have it made{' '}
             <br />
             <em>just for you.</em>
           </h2>
@@ -49,7 +55,14 @@ export function CustomOrder() {
         <div className={styles.form} role="group" aria-labelledby="custom-title">
           <label className={styles.field} data-reveal>
             <span>What would you like made?</span>
-            <input name="piece" value={order.piece} onChange={set} maxLength={120} autoComplete="off" />
+            <input
+              name="piece"
+              value={order.piece}
+              onChange={set}
+              maxLength={120}
+              autoComplete="off"
+              placeholder="A blouse to match my saree"
+            />
           </label>
           <label className={styles.field} data-reveal>
             <span>

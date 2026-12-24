@@ -1,31 +1,61 @@
-/* A band of three unequal close-ups, edge to edge; hovering a panel lets it open wider */
+/*
+ * One band, edge to edge: the headline on a plum panel, then three unequal close-ups with a caption under each.
+ * The thread runs from the page edge under the first photograph. Hovering a close-up lets it open wider.
+ */
 .section {
-  padding-top: var(--section-pad);
+  --band-h: clamp(28rem, 68svh, 44rem);
+  display: grid;
+  grid-template-columns:
+    max(var(--margin), (100% - var(--container)) / 2)
+    [words] clamp(13rem, 26vw, 23.5rem)
+    [panels] minmax(0, 1fr);
+  align-items: start;
+  margin-top: var(--section-pad);
+  overflow-x: clip;
+}
+
+.words {
+  position: relative;
+  grid-column: 1 / panels;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: center;
+  height: var(--band-h);
+  background: var(--burgundy);
+  color: var(--ivory);
 }
 
 .title {
-  grid-column: 6 / 13;
-  margin-bottom: var(--space-xl);
-  font-size: var(--text-h2-m);
+  grid-column: 2;
+  font-size: clamp(1.875rem, 3.7vw, 3.5rem);
+  white-space: nowrap;
 }
 
 .title em {
-  display: inline-block;
-  margin-left: 1.4em;
+  letter-spacing: -0.01em;
 }
 
-.band {
+.thread {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  width: 100%;
+  stroke-width: 1.4;
+}
+
+.panels {
+  position: relative; /* above the thread */
+  grid-column: panels;
   display: flex;
-  height: 68svh;
-  min-height: 26rem;
-  max-height: 46rem;
 }
 
 .panel {
-  position: relative;
   min-width: 0;
-  overflow: hidden;
   transition: flex-grow 700ms var(--ease-out);
+}
+
+.panel > div {
+  height: var(--band-h);
 }
 
 .panel:nth-child(1) {
@@ -40,11 +70,6 @@
   flex: 4 1 0;
 }
 
-.panel > div {
-  position: absolute;
-  inset: 0;
-}
-
 @media (hover: hover) and (min-width: 861px) {
   .panel:hover {
     flex-grow: 6;
@@ -52,27 +77,33 @@
 }
 
 .caption {
-  margin-top: 0.75rem;
+  padding: 0.75rem 1rem 0 0;
 }
 
+/* Phones and small tablets: the headline, the wide close-up, then the two others side by side */
 @media (max-width: 860px) {
+  .section {
+    --band-h: clamp(13rem, 40svh, 22rem);
+    display: block;
+  }
+
+  .words {
+    grid-template-columns: var(--margin) 1fr;
+    align-content: start;
+    height: auto;
+    padding-block: var(--space-xl) calc(20vw + 2.5rem); /* room for the thread, a fifth as tall as it is wide */
+  }
+
   .title {
-    grid-column: 1 / -1;
+    font-size: var(--text-h2-m);
   }
 
-  .title em {
-    margin-left: 0.9em;
+  .thread {
+    bottom: 1.5rem;
   }
 
-  /* A phone: the wide close-up on top, the two others side by side below */
-  .band {
+  .panels {
     flex-wrap: wrap;
-    height: 84svh;
-    max-height: 44rem;
-  }
-
-  .panel {
-    height: 50%;
   }
 
   .panel:nth-child(1) {
@@ -86,10 +117,17 @@
   .panel:nth-child(3) {
     flex: 0 0 58%;
   }
-}
 
-@media (max-width: 600px) {
-  .title {
-    font-size: var(--text-h2-m-phone);
+  .caption {
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  .panel:nth-child(1) .caption,
+  .panel:nth-child(2) .caption {
+    padding-left: var(--margin);
+  }
+
+  .panel:nth-child(1) .caption {
+    padding-bottom: var(--space-m);
   }
 }
