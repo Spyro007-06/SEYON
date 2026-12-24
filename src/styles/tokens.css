@@ -1,0 +1,102 @@
+/* SEYON design tokens. Every component reads from these; change the brand here. */
+:root {
+  /* Colour */
+  --ivory: #f8f5ef;
+  --soft-white: #fffcf8;
+  --champagne: #e9e0d5;
+  --burgundy: #2b1d25;
+  --burgundy-2: #3a2832; /* one step lighter, for surfaces on the dark field */
+  --taupe: #655c56;
+  --gold: #a48753; /* decoration only: dividers, fine borders */
+  --gold-ink: #7e6534; /* gold dark enough for small text on ivory (AA) */
+  --gold-light: #c9ad78; /* gold for text on burgundy */
+
+  --bg: var(--ivory);
+  --ink: var(--burgundy);
+  --muted: var(--taupe);
+  --line: color-mix(in srgb, var(--gold) 55%, transparent);
+
+  /*
+   * Type. Two families:
+   * Display: Noto Serif Display, a high-contrast serif with vertical stress, from the same Didone line as
+   * the SEYON wordmark. Light (300) for large headlines, regular (400) where it is set small.
+   * Functional: Jost, a geometric sans in the spirit of the logo's tracked "TAILORED ELEGANCE".
+   */
+  --font-display: 'Noto Serif Display', 'Display Fallback', Georgia, serif;
+  --font-body: 'Jost', 'Text Fallback', 'Century Gothic', system-ui, sans-serif;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* Display scale (sizes noted at 390px → 1440px wide) */
+  --text-hero: clamp(3.25rem, 6.4vw, 6rem); /* hero beside its photograph, ≥ 861px: 55 → 92px at 1440 */
+  --text-hero-tablet: clamp(3.5rem, 9.4vw, 4.75rem); /* hero under its photograph, 601–860px: ≈ 72px */
+  --text-hero-phone: clamp(2.75rem, 12.4vw, 3.5rem); /* hero under its photograph, ≤ 600px: ≈ 48px */
+  --text-h2-xl: clamp(2.375rem, 1.75rem + 3vw, 4.25rem); /* statement, closing: 38 → 68px */
+  --text-h2-l: clamp(2.375rem, 1.6rem + 2.8vw, 3.75rem); /* collections: 38 → 60px */
+  --text-h2-m: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem); /* details: 36 → 56px */
+  --text-h2-s: clamp(2.25rem, 1.7rem + 1.6vw, 3.25rem); /* visit: 36 → 52px */
+  --text-collection: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem); /* collection titles: 28 → 40px */
+  --text-product: clamp(1.25rem, 0.92rem + 1.3vw, 1.875rem); /* product names: 20 → 30px */
+  --text-menu: clamp(2.75rem, 13vw, 3.75rem); /* mobile menu links: ≈ 51px on a 390px phone */
+
+  /* Phone sizes (≤ 600px), set by the longest line of each heading so none breaks badly at 360px */
+  --text-h2-xl-phone: clamp(2.125rem, 9.6vw, 2.75rem); /* statement, closing: ≈ 37px */
+  --text-h2-m-phone: clamp(1.875rem, 8.8vw, 2.25rem); /* details: ≈ 34px */
+
+  /* Functional scale */
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); /* 17 → 20px */
+  --text-body: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16 → 18px */
+  --text-small: 0.875rem; /* 14px: captions, descriptions */
+  --text-nav: 0.8125rem; /* 13px, uppercase: navigation, buttons, actions */
+  --text-button: var(--text-nav);
+  --text-label: 0.75rem; /* 12px, uppercase: labels, categories */
+
+  /* Line height */
+  --leading-hero: 0.95;
+  --leading-heading: 1.04;
+  --leading-title: 1.18;
+  --leading-body: 1.68;
+  --leading-snug: 1.45;
+
+  /* Letter spacing */
+  --tracking-hero: -0.025em;
+  --tracking-heading: -0.018em;
+  --tracking-title: 0.01em; /* a display face set small needs a little air */
+  --tracking-nav: 0.15em;
+  --tracking-button: 0.15em;
+  --tracking-label: 0.22em;
+
+  /* Text widths */
+  --measure-body: 40ch;
+  --measure-lead: 32ch;
+  --measure-caption: 64ch;
+
+  /* Space */
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 6rem);
+  --section-pad: clamp(6rem, 4rem + 9vw, 13rem);
+
+  /* Frame */
+  --margin: clamp(1.25rem, 0.5rem + 4.4vw, 5.5rem);
+  --container: 90rem;
+  --gutter: clamp(1rem, 0.5rem + 1.6vw, 2rem);
+  --header-h: 4.75rem;
+
+  /* Image ratios */
+  --ratio-portrait: 4 / 5;
+  --ratio-tall: 3 / 4;
+  --ratio-slim: 2 / 3;
+  --ratio-landscape: 16 / 10;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 240ms;
+  --dur-base: 500ms;
+  --dur-slow: 1200ms;
+}

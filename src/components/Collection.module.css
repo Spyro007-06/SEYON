@@ -1,0 +1,449 @@
+.section {
+  padding-top: var(--section-pad);
+}
+
+.head {
+  row-gap: var(--space-m);
+  align-items: end;
+  margin-bottom: var(--space-xl);
+}
+
+.title {
+  grid-column: 1 / 7;
+  font-size: var(--text-h2-l);
+  letter-spacing: -0.022em;
+}
+
+.intro {
+  grid-column: 8 / 12;
+  max-width: var(--measure-body);
+}
+
+/* The collection titles double as the filter: set in the display face, the chosen one in italic */
+.filters {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem clamp(1.75rem, 3.2vw, 3.25rem);
+  margin-top: var(--space-l);
+}
+
+.filter {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.3em;
+  min-height: 2.75rem;
+  padding: 0 0 0.35rem;
+  background: none;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-collection);
+  font-weight: var(--weight-light);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.filter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.filter:hover {
+  color: var(--ink);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.filter[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+
+/* How many pieces each collection holds, small and raised beside its title */
+.count {
+  padding-top: 0.35em;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-style: normal;
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--gold-ink);
+}
+
+/* Prints on a gallery wall: every piece on a column line, each at its own size and drop */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: clamp(3rem, 1.5rem + 4vw, 6rem);
+  align-items: start;
+}
+
+.piece {
+  --piece-ratio: var(--ratio-portrait);
+  display: grid;
+  gap: var(--space-m);
+}
+
+.piece:nth-child(4n + 1) {
+  grid-column: 1 / 6;
+}
+
+.piece:nth-child(4n + 2) {
+  grid-column: 8 / 12;
+  --piece-ratio: var(--ratio-tall);
+  margin-top: clamp(4rem, 10vw, 10rem);
+}
+
+.piece:nth-child(4n + 3) {
+  grid-column: 2 / 6;
+  --piece-ratio: var(--ratio-slim);
+  --slot-bg: var(--burgundy-2);
+  --slot-ink: var(--ivory);
+}
+
+.piece:nth-child(4n + 2) {
+  --slot-bg: #dcd0c1;
+}
+
+.piece:nth-child(4n + 4) {
+  grid-column: 7 / 12;
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+/* A piece left alone on the last row sits in the middle instead of leaving a half-empty row */
+@media (min-width: 861px) and (max-width: 1099px) {
+  .piece:last-child:nth-child(4n + 1) {
+    grid-column: 4 / 10;
+  }
+}
+
+/* Wide screens: three to a row, each on its own column lines and drop, so the wall is half as long */
+@media (min-width: 1100px) {
+  .gallery {
+    row-gap: clamp(3rem, 4vw, 4.5rem);
+  }
+
+  .piece:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .piece:nth-child(3n + 1) {
+    grid-column: 1 / 5;
+    --piece-ratio: var(--ratio-portrait);
+  }
+
+  .piece:nth-child(3n + 2) {
+    grid-column: 6 / 9;
+    --piece-ratio: var(--ratio-slim);
+    margin-top: clamp(3rem, 6vw, 6rem);
+  }
+
+  .piece:nth-child(3n + 3) {
+    grid-column: 10 / 13;
+    --piece-ratio: var(--ratio-tall);
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .piece:last-child:nth-child(3n + 1) {
+    grid-column: 5 / 9;
+  }
+
+  .piece .name {
+    font-size: clamp(1.375rem, 0.6rem + 1.2vw, 1.75rem);
+  }
+}
+
+.media {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+}
+
+button.media {
+  cursor: zoom-in;
+}
+
+.media [data-img] {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.piece:hover .media [data-img] {
+  transform: scale(1.04);
+}
+
+.meta {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+/* Name in the display face; the category under it in tracked capitals; the action set apart below */
+.name {
+  max-width: 22ch;
+  font-size: var(--text-product);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.category {
+  order: -1;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.description {
+  max-width: 36ch;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.price {
+  font-feature-settings: 'lnum' 1;
+  letter-spacing: 0.08em;
+}
+
+.enquire {
+  min-height: 2.75rem;
+  font-size: var(--text-button);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- The larger view */
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  touch-action: pan-y pinch-zoom; /* sideways swipes step through the photos */
+}
+
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.viewer::backdrop {
+  background: #1f151b; /* solid, so the page behind never competes with the caption */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] {
+    animation: viewer-in var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.viewerFigure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+/* One height for every photo, so the arrows and caption stay put while stepping; small photos are never enlarged */
+.viewerStage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  width: min(100%, 56rem);
+  height: calc(100svh - 20rem);
+  min-height: 16rem;
+}
+
+.viewerStage img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.viewerNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 3.5rem;
+}
+
+.viewerNav[hidden] {
+  display: none;
+}
+
+.viewerStep {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--ivory);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.viewerStep:hover {
+  color: var(--gold-light);
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.thumb {
+  width: 2.75rem;
+  height: 3.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.thumb[aria-current='true'] {
+  opacity: 1;
+  outline: 1px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.viewerCaption {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.viewerCaption .category {
+  order: 0;
+  color: var(--gold-light);
+}
+
+.viewerCaption .description {
+  color: var(--champagne);
+}
+
+.viewerName {
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-size: var(--text-product);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-title);
+}
+
+.viewerClose {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--ivory);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .title,
+  .intro {
+    grid-column: 1 / -1;
+  }
+
+  .filters {
+    column-gap: 1.25rem;
+  }
+
+  /* Two staggered columns on a small tablet */
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
+
+  .piece:nth-child(n) {
+    grid-column: auto;
+    margin-top: 0;
+    --piece-ratio: var(--ratio-portrait);
+  }
+
+  .piece:nth-child(2n) {
+    margin-top: 3.5rem;
+  }
+
+  /* Room above the photo for the close button */
+  .viewer {
+    padding-top: 4rem;
+  }
+
+  .viewerStage {
+    height: calc(100svh - 18rem);
+  }
+
+  .name {
+    line-height: 1.2;
+  }
+
+  .category {
+    letter-spacing: 0.12em;
+  }
+}
+
+/* One piece at a time on a phone, large enough to see the needlework; every second one steps in from the left */
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .piece:nth-child(2n) {
+    margin-top: 0;
+    margin-left: 14%;
+  }
+}

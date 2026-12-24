@@ -1,0 +1,93 @@
+.section {
+  padding-block: var(--section-pad) var(--space-xl);
+}
+
+.photo {
+  grid-column: 1 / 6;
+}
+
+.text {
+  grid-column: 7 / 12;
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-l);
+}
+
+.title {
+  font-size: var(--text-h2-s);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.012em;
+}
+
+.intro {
+  max-width: var(--measure-body);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-l) var(--gutter);
+  width: 100%;
+  padding-top: var(--space-s);
+}
+
+.details dt {
+  margin-bottom: 0.5rem;
+}
+
+.details dd {
+  display: grid;
+  line-height: var(--leading-snug);
+}
+
+.details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* a comfortable tap target */
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--gold);
+}
+
+/* No store photograph yet: the heading and words on the left half, the details on the right */
+.noPhoto .text {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.noPhoto .details {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .photo {
+    grid-column: 1 / 11;
+    max-width: 26rem;
+  }
+
+  .text {
+    grid-column: 1 / -1;
+    margin-top: var(--space-xl);
+  }
+
+  .noPhoto .text {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .noPhoto .details {
+    grid-column: auto;
+    grid-row: auto;
+    padding-top: var(--space-s);
+  }
+}
+
+@media (max-width: 359px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

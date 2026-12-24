@@ -1,0 +1,149 @@
+/* The last page of the editorial: deep burgundy, gold kept to the action and the labels */
+.closing {
+  padding-top: var(--section-pad);
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.top {
+  align-items: center;
+  row-gap: var(--space-xl);
+}
+
+.lead {
+  grid-column: 1 / 7;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-l);
+}
+
+.title {
+  font-size: var(--text-h2-xl);
+}
+
+.title em {
+  display: inline-block;
+  margin-left: 1.2em;
+  color: var(--gold-light);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  max-width: var(--measure-lead);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ivory) 84%, transparent);
+}
+
+.plate {
+  grid-column: 8 / 13;
+  background: #fefaf4; /* the logo's own paper colour, so its edge disappears */
+}
+
+.plate img {
+  width: 100%;
+  height: auto;
+}
+
+.info {
+  row-gap: var(--space-l);
+  margin-top: var(--section-pad);
+  padding-block: var(--space-xl);
+  border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.info > * {
+  grid-column: span 3;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.infoLabel {
+  margin-bottom: 0.6rem;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* Explore always closes the row, however many contact details come before it */
+.info > nav {
+  grid-column: -4 / -1;
+}
+
+.address {
+  display: grid;
+  font-style: normal;
+  line-height: var(--leading-snug);
+}
+
+.footNav {
+  display: grid;
+}
+
+.footNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* a comfortable tap target */
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--weight-light);
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.footNav a:hover {
+  color: var(--gold-light);
+  transform: translateX(6px);
+}
+
+.legal {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: var(--space-l) calc(var(--space-l) + env(safe-area-inset-bottom));
+  font-size: 0.8125rem;
+  line-height: var(--leading-snug);
+  color: color-mix(in srgb, var(--ivory) 74%, transparent);
+}
+
+.closing :focus-visible {
+  outline-color: var(--gold-light);
+}
+
+@media (max-width: 860px) {
+  .lead,
+  .plate {
+    grid-column: 1 / -1;
+  }
+
+  .plate {
+    max-width: 22rem;
+  }
+
+  .info > *,
+  .info > nav {
+    grid-column: span 6;
+  }
+
+  /* The handle is the longest line in the footer: give it the full width on a phone */
+  .info > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .legal {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom)); /* clear the WhatsApp button */
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: var(--text-h2-xl-phone);
+  }
+}

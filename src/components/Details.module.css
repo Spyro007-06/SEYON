@@ -1,0 +1,95 @@
+/* A band of three unequal close-ups, edge to edge; hovering a panel lets it open wider */
+.section {
+  padding-top: var(--section-pad);
+}
+
+.title {
+  grid-column: 6 / 13;
+  margin-bottom: var(--space-xl);
+  font-size: var(--text-h2-m);
+}
+
+.title em {
+  display: inline-block;
+  margin-left: 1.4em;
+}
+
+.band {
+  display: flex;
+  height: 68svh;
+  min-height: 26rem;
+  max-height: 46rem;
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  transition: flex-grow 700ms var(--ease-out);
+}
+
+.panel:nth-child(1) {
+  flex: 5 1 0;
+}
+
+.panel:nth-child(2) {
+  flex: 3 1 0;
+}
+
+.panel:nth-child(3) {
+  flex: 4 1 0;
+}
+
+.panel > div {
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) and (min-width: 861px) {
+  .panel:hover {
+    flex-grow: 6;
+  }
+}
+
+.caption {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .title {
+    grid-column: 1 / -1;
+  }
+
+  .title em {
+    margin-left: 0.9em;
+  }
+
+  /* A phone: the wide close-up on top, the two others side by side below */
+  .band {
+    flex-wrap: wrap;
+    height: 84svh;
+    max-height: 44rem;
+  }
+
+  .panel {
+    height: 50%;
+  }
+
+  .panel:nth-child(1) {
+    flex: 0 0 100%;
+  }
+
+  .panel:nth-child(2) {
+    flex: 0 0 42%;
+  }
+
+  .panel:nth-child(3) {
+    flex: 0 0 58%;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: var(--text-h2-m-phone);
+  }
+}

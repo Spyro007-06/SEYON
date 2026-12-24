@@ -1,0 +1,117 @@
+/* A full field of champagne after the gallery: the offer on the left, the request on the right */
+.section {
+  margin-top: var(--section-pad);
+  padding-block: calc(var(--section-pad) * 0.75);
+  background: var(--champagne);
+}
+
+.text {
+  grid-column: 1 / 6;
+  display: grid;
+  align-content: start;
+  gap: var(--space-l);
+}
+
+.title {
+  font-size: var(--text-h2-m);
+}
+
+.title em {
+  display: inline-block;
+  margin-left: 0.9em;
+}
+
+.intro {
+  max-width: var(--measure-body);
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l) var(--gutter);
+}
+
+.answers dt {
+  margin-bottom: 0.5rem;
+  color: var(--ink); /* the gold label is too faint on champagne */
+}
+
+.answers dd {
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  grid-column: 7 / 13;
+  display: grid;
+  gap: var(--space-l);
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field span {
+  font-weight: var(--weight-medium);
+}
+
+.field em {
+  margin-left: 0.25rem;
+  font-style: normal;
+  font-weight: var(--weight-regular);
+  color: var(--muted);
+}
+
+/* Written on a line, like an order slip */
+.field input,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--burgundy);
+  border-radius: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--gold-ink);
+  box-shadow: inset 0 -1px 0 var(--gold-ink);
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+@media (max-width: 860px) {
+  .text,
+  .form {
+    grid-column: 1 / -1;
+  }
+
+  .form {
+    margin-top: var(--space-xl);
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: var(--text-h2-m-phone);
+  }
+}

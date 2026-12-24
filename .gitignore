@@ -1,0 +1,8 @@
+node_modules
+dist
+.taste-skill
+.playwright-mcp
+.env
+*.tsbuildinfo
+.claude
+admin-preview

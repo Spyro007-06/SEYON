@@ -1,0 +1,47 @@
+/* The pause: a large two-line statement and one short paragraph, no picture */
+.section {
+  padding-top: var(--section-pad);
+}
+
+.title {
+  grid-column: 2 / 11;
+  font-size: var(--text-h2-xl);
+}
+
+.title em {
+  display: inline-block;
+  margin-left: calc((100% + var(--gutter)) / 9 * 2);
+  letter-spacing: -0.01em;
+}
+
+.copy {
+  grid-column: 7 / 12;
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-xl);
+}
+
+.copy p {
+  max-width: var(--measure-body);
+}
+
+@media (max-width: 860px) {
+  .title {
+    grid-column: 1 / -1;
+  }
+
+  .title em {
+    margin-left: 0;
+  }
+
+  .copy {
+    grid-column: 1 / -1;
+    margin-top: var(--space-l);
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: var(--text-h2-xl-phone);
+  }
+}
