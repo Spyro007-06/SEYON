@@ -45,6 +45,7 @@ Security comes from the rules in `schema.sql`: anyone can read what the site sho
 | Categories and products (name, category, photo, description, price, WhatsApp message) | `src/content/products.ts` |
 | Hero, two ways to buy, custom order and details photographs (SEYON's own) | `src/content/imagery.ts` |
 | Colours, fonts, sizes, spacing | `src/styles/tokens.css` |
+| Title and description in Google and link previews | `index.html` (business details for search follow the admin: `src/lib/search.ts`; the sitemap uses `VITE_SITE_URL`) |
 | Font files and loading | `src/styles/fonts.css`, files in `public/fonts/` (Noto Serif Display, Jost; self-hosted, OFL) |
 
 - Product photos go in `public/images/products/` (portrait, about 1200 × 1500, .webp or .jpg). Set `image: '/images/products/<file>'` on the product. Products without a photo show a marked "Photograph to be added" card.

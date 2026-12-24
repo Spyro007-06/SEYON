@@ -27,8 +27,28 @@ const firstScreen = (): Plugin => ({
   },
 })
 
+/** robots.txt and sitemap.xml, with the site's own address from .env. The admin keeps itself out of search with its noindex tag. */
+const searchFiles = (): Plugin => {
+  let site: string | undefined
+  return {
+    name: 'search-files',
+    configResolved: ({ env }) => {
+      site = env.VITE_SITE_URL
+    },
+    generateBundle() {
+      if (!site) return this.warn('VITE_SITE_URL is not set: robots.txt and sitemap.xml are left out')
+      const add = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source })
+      add('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`)
+      add(
+        'sitemap.xml',
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n</urlset>\n`,
+      )
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), firstScreen()],
+  plugins: [react(), firstScreen(), searchFiles()],
   // Two pages: the site, and the admin at /admin/ (its own bundle, so visitors never download it)
   build: { rolldownOptions: { input: ['index.html', 'admin/index.html'] } },
 })

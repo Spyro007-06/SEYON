@@ -8,6 +8,7 @@ import { Nav } from './components/Nav'
 import { Statement } from './components/Statement'
 import { Visit } from './components/Visit'
 import { loadLiveContent } from './content/live'
+import { searchDetails } from './lib/search'
 
 export function App() {
   // The landing screen shows at once. The rest waits for the admin's saved content (or for it to fail
@@ -25,6 +26,7 @@ export function App() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: searchDetails() }} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
