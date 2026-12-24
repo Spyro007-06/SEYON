@@ -39,6 +39,12 @@
   overflow: hidden;
 }
 
+/* The photograph's colours, 14 pixels wide: there at once, while the real one downloads */
+.photo > div {
+  background: url('data:image/webp;base64,UklGRtABAABXRUJQVlA4TMQBAAAvDYADAM2VIaL/sQg1bRuwOGc6FKRtwPhX3F3of7BfNCDGtp02kr4Ys4wNbFPbOjPvmsRSG7Bk223b4OGxSHL99GT/G+wF1AMgBmDbtgFAShn/H5ruIRqIuH695C51DbHz86dQZTxIrpH8q3YS+uLz5iOXuz/+9R78i6hqLiw6ZvfJM/sXCFYT8bfn8FH6W5pSuNdFs1h+iUyldgE9oobPNScKYV2p8DgRDFDPGZrhXdsuV+cMX/bJnihR59kHc6z9IefbRBjY70WuhJD4UZY+k2+/VyJCjlMOGumoaXIaDYT7+3WrnDqdfvn16tTcX/oyvpjvREfrrfaIy+vPDPBGXlctD7ZEd2PhSnA1VxUUtA70Hrw6rVLMjFHEm/lz1f/GaeeCwGH9mIbJ7wHACDg7CF1A2bEKJ1wn/pH9zqEM11rALWt4glerza9A7YRmdrVQsTNm/eP33uauUFn5hRanuer47Z/bebbfw7odYLnN/JY1unDoZXpiWvxCVdd+xTFM1raNl9zZto4zYzss/olchA35tfpREZqEcSvJtg2iEUE9p8sR6QYLONZH183pVR4lAAxlvZA8LGOtABDEQnvosuoOBw==')
+    50% 42% / cover;
+}
+
 .caption {
   position: absolute;
   right: calc(100% + 1.25rem);
@@ -72,8 +78,8 @@
 .mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em; /* room for descenders inside the mask */
-  margin-bottom: -0.1em;
+  padding-bottom: 0.24em; /* room for descenders inside the mask, the stand-in font's too */
+  margin-bottom: -0.24em;
 }
 
 .line1,
@@ -126,6 +132,76 @@
   align-items: center;
   gap: var(--space-xs) var(--space-l);
   margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+/* ---------- Entrance: in CSS, so it starts with the first paint and not when the script arrives */
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    animation: open 1.3s var(--ease-out) backwards;
+  }
+
+  .photo [data-img] {
+    animation: settle 2.4s var(--ease-out) backwards;
+  }
+
+  .line1,
+  .line2,
+  .line3 {
+    animation: lift 1.2s var(--ease-out) backwards;
+  }
+
+  .line2 {
+    animation-delay: 0.1s;
+  }
+
+  .line3 {
+    animation-delay: 0.2s;
+  }
+
+  .caption,
+  .brand,
+  .copy,
+  .actions {
+    animation: fade 0.9s var(--ease-out) 0.3s backwards;
+  }
+
+  .actions {
+    animation-delay: 0.4s;
+  }
+
+  /* Not drawn yet: Hero.tsx draws it */
+  .strung path {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 
 /* ---------- Tablets and phones: photograph first, full width, words below */

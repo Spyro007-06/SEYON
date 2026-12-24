@@ -22,14 +22,11 @@ export function Hero() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
-        const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
-        tl.from('[data-hero-frame]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.6, ease: 'power3.inOut' })
-          .from('[data-hero-frame] [data-img]', { scale: 1.14, duration: 2.8, ease: 'power2.out' }, 0)
-          .from('[data-line]', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.35)
-          .from('[data-hero-fade]', { y: 18, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.85)
-        // The thread is pulled through the word, then on under the photograph, where most of its length is out of sight
-        drawThread(tl, '[data-thread-in]', { duration: 1, ease: 'power1.in' }, 0.9)
-        drawThread(tl, '[data-thread-out]', { duration: 4, ease: 'none' }, 1.9)
+        // The photograph and words make their entrance in CSS, from the first paint (Hero.module.css).
+        // The thread follows: pulled through the word, then on under the photograph, where most of its length is out of sight
+        const tl = gsap.timeline({ delay: 0.6 })
+        drawThread(tl, '[data-thread-in]', { duration: 1, ease: 'power1.in' })
+        drawThread(tl, '[data-thread-out]', { duration: 4, ease: 'none' }, 1)
         // The photograph settles a little closer as the hero scrolls away
         gsap.to('[data-hero-frame] > div', {
           scale: 1.06,
@@ -50,24 +47,24 @@ export function Hero() {
             image={boutique.mintBack}
             ratio="auto"
             focus="50% 42%"
-            sizes="(max-width: 860px) 92vw, 56vw" // just under full width: most phones then take the 1100px file. Same in index.html
+            sizes="(max-width: 860px) 92vw, 56vw" // just under full width: most phones then take the 1100px file
             eager
           />
         </div>
-        <figcaption className={`caption ${styles.caption}`} data-hero-fade>
+        <figcaption className={`caption ${styles.caption}`}>
           {boutique.mintBack.caption}
         </figcaption>
       </figure>
 
       <div className={styles.text}>
-        <p className={`label ${styles.brand}`} data-hero-fade>
+        <p className={`label ${styles.brand}`}>
           {site.name} · {site.tagline}
         </p>
 
         {/* A gold thread enters from the page edge, runs through the word "thread" and on under the photograph */}
         <h1 id="hero-title" className={styles.title}>
           <span className={styles.mask}>
-            <span className={styles.line1} data-line>
+            <span className={styles.line1}>
               Where every
             </span>
           </span>{' '}
@@ -76,7 +73,7 @@ export function Hero() {
               <path pathLength={1} data-thread-in d="M0 70C300 20 520 96 820 66S1230 30 1404 41" />
             </svg>
             <span className={styles.mask}>
-              <span className={styles.line2} data-line>
+              <span className={styles.line2}>
                 thread
               </span>
             </span>
@@ -89,16 +86,16 @@ export function Hero() {
             </svg>
           </span>{' '}
           <span className={styles.mask}>
-            <span className={styles.line3} data-line>
+            <span className={styles.line3}>
               tells a story.
             </span>
           </span>
         </h1>
 
-        <p className={styles.copy} data-hero-fade>
+        <p className={styles.copy}>
           Discover {mainCategory()}, ready to wear or made to your request.
         </p>
-        <div className={styles.actions} data-hero-fade>
+        <div className={styles.actions}>
           <a href="#collections" className="button button--gold">
             Explore the Collection
             <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />

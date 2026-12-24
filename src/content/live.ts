@@ -1,5 +1,5 @@
 /**
- * Pieces and shop details saved in the admin (/admin/), loaded before the page first renders.
+ * Pieces and shop details saved in the admin (/admin/), loaded before anything below the landing screen renders.
  * They replace the bundled `products` and `site.contact` in place, so every section reads them as before.
  * If the database is not configured, fails or takes longer than 2 seconds, the bundled files are used.
  */

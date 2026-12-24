@@ -51,3 +51,4 @@ Security comes from the rules in `schema.sql`: anyone can read what the site sho
 - Any contact detail left as `''` is left off the page. The Visit section appears once there is an address, opening hours or a `storePhoto`. Nothing is invented.
 - The 9 products in `products.ts` use photos from SEYON's Instagram. Their names describe the photos; rename them to the boutique's own names. Six are reel covers (360 px wide); swap in the original photos for sharper images.
 - Every photograph on the page is SEYON's own, from its Instagram. The details band uses close crops of the original photos.
+- The build writes the menu and landing screen into the page itself (`vite.config.ts`), so they show before the site's code arrives. If the landing photo changes, replace the tiny copy of it in `src/components/Hero.module.css` too.

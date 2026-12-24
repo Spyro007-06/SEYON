@@ -47,7 +47,7 @@ export function Nav() {
       <header className={`${styles.header} ${scrolled || open ? styles.solid : ''} ${open ? styles.menuOpen : ''}`}>
         <div className={`frame ${styles.bar}`}>
           <a href="#top" className={styles.logo} aria-label="SEYON, back to top">
-            <img src="/images/seyon-logo-nav.webp" width={608} height={365} alt="SEYON" />
+            <img src="/images/seyon-logo-nav.webp" width={300} height={180} alt="SEYON" />
           </a>
 
           <nav aria-label="Main" className={styles.desktop}>
